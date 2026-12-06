@@ -1,0 +1,94 @@
+.search-combo {
+  position: relative;
+  width: 100%;
+}
+
+.search-combo > input[type="search"] {
+  width: 100%;
+}
+
+.combo-options {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid #d9d1c7;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(61, 47, 38, 0.16);
+}
+
+.combo-option {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.combo-option:hover,
+.combo-option:focus-visible {
+  background: #f4eee7;
+}
+
+.combo-empty {
+  display: block;
+  padding: 10px 12px;
+  color: #766d65;
+}
+
+.inventory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 190px;
+}
+
+.inventory-action {
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 1px solid #d9d1c7;
+  border-radius: 8px;
+  background: #fff;
+  color: #514942;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inventory-action.primary {
+  border-color: #386b57;
+  background: #386b57;
+  color: #fff;
+}
+
+.inventory-action.danger {
+  border-color: #ecd2cc;
+  color: #9b3d32;
+}
+
+.inventory-card-actions .inventory-actions {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #ece5dd;
+}
+
+@media (max-width: 900px) {
+  .inventory-card-actions .inventory-action {
+    flex: 1 1 calc(33.333% - 5px);
+  }
+}
+
+@media (max-width: 480px) {
+  .inventory-card-actions .inventory-action {
+    flex-basis: calc(50% - 5px);
+  }
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3ed">
+  <meta name="description" content="Controle simples de peças, vendas, acertos e devoluções do Brechó da Maria.">
+  <title>Brechó da Maria</title>
+  <link rel="stylesheet" href="styles.css?v=38">
+  <link rel="stylesheet" href="piece-workflows-v20.css?v=31">
+  <link rel="stylesheet" href="searchable-actions-v21.css?v=31">
+  <link rel="stylesheet" href="inventory-layout-v22.css?v=31">
+  <link rel="stylesheet" href="action-feedback-v23.css?v=31">
+  <link rel="stylesheet" href="filter-polish-v26.css?v=31">
+  <link rel="stylesheet" href="supplier-pix-v32.css?v=33">
+  <link rel="stylesheet" href="workflow-polish-v34.css?v=34">
+  <link rel="stylesheet" href="status-correction-v35.css?v=35">
+  <link rel="stylesheet" href="search-and-reports-v36.css?v=36">
+  <link rel="stylesheet" href="notion-import-v38.css?v=38">
+  <link rel="stylesheet" href="document-generator-v39.css?v=39">
+  <link rel="stylesheet" href="interface-polish-v40.css?v=42">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+    <form class="login-card" id="loginForm">
+      <span class="login-mark">BC</span>
+      <p class="eyebrow">Brechó da Maria</p>
+      <h1 id="loginTitle">Entrar no sistema</h1>
+      <p>Use a senha administrativa definida na planilha.</p>
+      <label class="field"><span>Senha</span><input id="loginPassword" type="password" autocomplete="current-password" required autofocus placeholder="Digite sua senha"></label>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <button class="primary-button login-button" id="loginButton" type="submit">Entrar</button>
+      <small>Se outra pessoa for usar, compartilhe somente esta senha — nunca a senha do seu Google.</small>
+    </form>
+  </section>
+  <div class="loading-screen" id="loadingScreen" hidden><span class="spinner"></span><strong>Carregando o brechó…</strong></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" data-nav="inicio" aria-label="Brechó da Maria — início">
+        <span class="brand-mark">BC</span>
+        <span><strong>Brechó da Maria</strong><small>Gestão descomplicada</small></span>
+      </a>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="inicio"><span>🏠</span> Início</button>
+        <button class="nav-item" data-page="estoque"><span>👗</span> Todas as peças</button>
+        <button class="nav-item" data-page="fornecedoras"><span>🧍‍♀️</span> Fornecedoras</button>
+        <button class="nav-item" data-page="gerar-lista"><span>📋</span> Gerar lista/contrato</button>
+        <button class="nav-item" data-page="historico"><span>↻</span> Histórico</button>
+        <button class="nav-item" data-page="relatorios"><span>↗</span> Relatórios</button>
+        <button class="nav-item" data-page="configuracoes"><span>⚙</span> Configurações</button>
+      </nav>
+      <div class="sidebar-note"><span class="status-dot"></span><div><strong>Banco online</strong><small>Dados salvos no Google Planilhas</small></div></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel"></p><h1 id="pageTitle">Olá, Maria! <span>👋</span></h1></div>
+        <div class="top-actions"><span class="demo-pill online-pill">● Online</span><button class="icon-button" id="quickSearch" aria-label="Buscar peça">⌕</button><button class="avatar" id="logoutButton" aria-label="Sair" title="Sair">Sair</button></div>
+      </header>
+
+      <section class="page active" id="page-inicio">
+        <div class="hero-copy"><h2>O que você quer fazer?</h2><p>Escolha uma ação para começar. É simples e rápido.</p></div>
+        <div class="action-grid">
+          <button class="action-card coral" data-action="add"><span class="action-icon">＋</span><span><strong>Cadastrar peça</strong></span><b>→</b></button>
+          <button class="action-card green" data-action="sell"><span class="action-icon">R$</span><span><strong>Registrar venda</strong></span><b>→</b></button>
+          <button class="action-card gold" data-action="settle"><span class="action-icon">✓</span><span><strong>Registrar acerto com fornecedora</strong></span><b>→</b></button>
+          <button class="action-card purple" data-action="return"><span class="action-icon">↩</span><span><strong>Devolver ou separar</strong></span><b>→</b></button>
+        </div>
+        <div class="section-heading"><div><h2>Resumo do mês</h2><p>Vendas registradas no mês atual</p></div><button class="link-button" data-page-link="relatorios">Ver relatórios →</button></div>
+        <div class="metric-grid monthly-metrics" id="dashboardMetrics"></div>
+        <div class="dashboard-grid monthly-dashboard">
+          <article class="panel"><div class="panel-head"><div><h3>Atenção necessária</h3><p>Pendências que você pode resolver agora</p></div></div><div id="attentionList" class="attention-list"></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-estoque">
+        <div class="section-heading page-heading"><div><h2>Todas as peças</h2><p>Encontre qualquer peça e acompanhe sua situação.</p></div><button class="primary-button" data-action="add">＋ Adicionar peça</button></div>
+        <div class="toolbar inventory-toolbar"><label class="search-field"><span>⌕</span><input id="inventorySearch" type="search" placeholder="Buscar peça ou fornecedora"></label><label class="supplier-filter"><input id="inventorySupplier" type="search" list="inventorySupplierOptions" placeholder="Buscar fornecedora" aria-label="Buscar fornecedora" autocomplete="off"><datalist id="inventorySupplierOptions"></datalist></label><select id="inventoryStatus" aria-label="Situação da peça"></select><label class="price-filter"><input id="inventoryPrice" type="text" inputmode="decimal" placeholder="Buscar por preço" aria-label="Buscar por preço"></label><select id="inventoryOrder" aria-label="Ordenar peças"><option value="newest">Mais recentes primeiro</option><option value="oldest">Mais antigas primeiro</option><option value="priceAsc">Menor preço</option><option value="priceDesc">Maior preço</option><option value="nameAsc">Nome de A a Z</option></select></div>
+        <div class="filter-chips" id="statusChips"></div>
+        <div class="table-wrap"><table><thead><tr><th>Peça</th><th>Fornecedora</th><th>Venda</th><th>Situação</th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
+        <div class="mobile-cards" id="inventoryCards"></div>
+      </section>
+
+      <section class="page" id="page-fornecedoras">
+        <div class="section-heading page-heading"><div><h2>Fornecedoras</h2><p>Cadastre pessoas e defina o percentual de repasse.</p></div><button class="primary-button" data-action="supplier">＋ Nova fornecedora</button></div>
+        <div class="toolbar supplier-toolbar"><label class="search-field"><span>⌕</span><input id="supplierSearch" type="search" placeholder="Buscar fornecedora" autocomplete="off"></label><select id="supplierOrder" aria-label="Ordenar fornecedoras"><option value="nameAsc">Ordem alfabética</option><option value="piecesDesc">Mais peças primeiro</option><option value="piecesAsc">Menos peças primeiro</option></select></div>
+        <div class="supplier-list" id="supplierCards"></div>
+      </section>
+
+      <section class="page" id="page-gerar-lista">
+        <div class="section-heading page-heading"><div><h2>Gerar lista/contrato</h2><p>Escolha a fornecedora e confira o documento antes de baixar.</p></div></div>
+        <article class="panel list-generator">
+          <div class="list-controls"><label class="field"><span>Fornecedora</span><select id="listSupplier"></select></label></div>
+          <fieldset class="document-mode" id="documentMode"><legend class="visually-hidden">Documento para gerar</legend><label><input type="radio" name="documentMode" value="list" checked> Lista de Peças</label><label><input type="radio" name="documentMode" value="contract"> Contrato</label><label><input type="radio" name="documentMode" value="both"> Lista e contrato no mesmo PDF</label></fieldset>
+          <div class="list-preview-head"><div><h3 id="listTitle">Peças em estoque</h3><p id="listSummary"></p></div></div><div class="table-wrap list-table"><table><thead><tr><th>Peça</th><th>Valor</th></tr></thead><tbody id="listRows"></tbody></table></div><div class="mobile-cards" id="listCards"></div>
+          <section class="contract-area" id="contractArea" hidden aria-labelledby="contractHeading">
+            <div class="contract-heading"><h3 id="contractHeading">Dados do contrato</h3><p>Antes de gerar o PDF, preencha e confira os dados abaixo.</p></div>
+            <div class="contract-fields"><div class="contract-autofill"><span>Fornecedora</span><strong id="contractSupplierName">—</strong></div><div class="contract-autofill"><span>Repasse</span><strong id="contractSupplierPercent">—</strong></div><label class="field"><span>CPF da fornecedora (opcional)</span><input id="contractSupplierCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"></label><label class="field"><span>Contato da fornecedora</span><input id="contractSupplierContact" autocomplete="off" placeholder="Telefone ou outro contato"></label><label class="field"><span>CPF/CNPJ do brechó (opcional)</span><input id="contractShopCpf" autocomplete="off" placeholder="CPF ou CNPJ"></label><label class="field"><span>Contato do brechó (opcional)</span><input id="contractShopContact" autocomplete="off" placeholder="Telefone ou outro contato"></label><label class="field"><span>Data</span><input id="contractDate" type="date"></label></div>
+            <div class="contract-preview-head"><div><h3>Pré-visualização do contrato</h3><p>Confira o documento antes de baixar ou imprimir.</p></div><button class="secondary-button" type="button" id="contractPreviewRefresh">Atualizar prévia</button></div><p class="contract-preview-status" id="contractPreviewStatus">Escolha uma fornecedora para conferir o contrato.</p><iframe id="contractPreviewFrame" title="Pré-visualização do contrato" hidden></iframe><a class="contract-preview-open" id="contractPreviewOpen" target="_blank" rel="noopener" hidden>Abrir prévia em tela cheia</a>
+          </section>
+          <div class="document-download-actions"><button class="primary-button" id="generatePdf">Baixar PDF</button></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-historico">
+        <div class="section-heading page-heading"><div><h2>Histórico de movimentações</h2><p>Tudo o que aconteceu com cada peça, em ordem.</p></div><button class="secondary-button" id="exportHistory">↓ Exportar CSV</button></div>
+        <div class="timeline" id="historyTimeline"></div>
+      </section>
+
+      <section class="page" id="page-relatorios">
+        <div class="section-heading page-heading"><div><h2>Relatórios</h2><p>Valores de venda, repasses e desempenho por fornecedora.</p></div><div class="report-actions"><label class="field"><span>Mês</span><input id="reportMonth" type="month"></label><button class="secondary-button" id="exportInventory">↓ Exportar estoque</button></div></div>
+        <div class="metric-grid" id="reportMetrics"></div>
+        <article class="panel report-panel"><div class="panel-head"><div><h3>Resumo por fornecedora</h3><p>Percentual configurado e valores do período</p></div></div><div class="supplier-report" id="supplierReport"></div></article>
+      </section>
+
+      <section class="page" id="page-configuracoes">
+        <div class="section-heading page-heading"><div><h2>Configurações</h2><p>Conexão online e acesso ao sistema.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel"><div class="panel-head"><div><h3>Google Planilhas</h3><p>Conexão central do aplicativo.</p></div></div><div class="integration-box"><span class="integration-icon">▦</span><div><strong>Conectado e online</strong><p>Peças, vendas, acertos e devoluções são salvos na planilha Banco — Brechó da Maria.</p></div></div><p class="privacy-note">🔒 O aplicativo não pede nem armazena a senha da sua conta Google. O Notion original não é alterado.</p><button class="secondary-button" id="refreshData">↻ Atualizar dados</button></article>
+          <article class="panel danger-zone"><div><h3>Acesso ao sistema</h3><p>A sessão dura até 12 horas neste aparelho.</p></div><button class="secondary-button" id="settingsLogout">Sair deste aparelho</button></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegação no celular">
+    <button class="active" data-page="inicio"><span>🏠</span>Início</button><button data-page="estoque"><span>👗</span>Peças</button><button data-action="add" class="mobile-add"><span>＋</span></button><button data-page="fornecedoras"><span>🧍‍♀️</span>Fornec.</button><button data-page="gerar-lista"><span>📋</span>Lista/contrato</button>
+  </nav>
+
+  <dialog id="modal"><form id="modalForm"><div class="modal-head"><div><p class="eyebrow" id="modalEyebrow"></p><h2 id="modalTitle"></h2><p id="modalSubtitle"></p></div><button class="close-button" type="button" data-close-modal aria-label="Fechar">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-actions"><button class="secondary-button" type="button" data-close-modal>Cancelar</button><button class="primary-button" id="modalSubmit" type="submit">Confirmar</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Demo pública: usa dados fictícios locais e não acessa o Apps Script. -->
+  <!-- Elementos internos necessários ao modo demonstração. Permanecem ocultos. -->
+  <div hidden id="demo-internals"><button id="addSupplier"></button><div id="supplierSettings"></div><input id="scriptUrl"><span id="integrationStatus"></span><button id="saveIntegration"></button><button id="testIntegration"></button><button id="resetDemo"></button></div>
+  <script src="app-demo.js?v=demo1"></script>
+  <script src="pdf-layout-v14.js?v=31"></script>
+  <script src="supplier-behavior-v17.js?v=31"></script>
+  <script src="supplier-delete-v18.js?v=31"></script>
+  <script src="piece-edit-v19.js?v=31"></script>
+  <script src="piece-workflows-v20.js?v=31"></script>
+  <script src="searchable-actions-v21.js?v=40"></script>
+  <script src="inventory-layout-v22.js?v=31"></script>
+  <script src="action-feedback-v23.js?v=32"></script>
+  <script src="supplier-pix-v32.js?v=37"></script>
+  <script src="workflow-polish-v34.js?v=41"></script>
+  <script src="status-correction-v35.js?v=35"></script>
+  <script src="search-and-reports-v36.js?v=41"></script>
+  <script src="pdf-lib.min.js?v=39"></script>
+  <script src="document-generator-v39.js?v=39"></script>
+</body>
+</html>

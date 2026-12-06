@@ -1,0 +1,141 @@
+.brecho-confirm-dialog {
+  width: min(92vw, 430px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  overflow: visible;
+}
+
+.brecho-confirm-dialog::backdrop {
+  background: rgba(39, 31, 26, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.confirm-card {
+  padding: 28px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(45, 33, 25, 0.24);
+  text-align: center;
+}
+
+.confirm-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #e8f1ec;
+  color: #386b57;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.confirm-icon.danger {
+  background: #fde7e3;
+  color: #c43f32;
+}
+
+.confirm-card h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.confirm-card p {
+  margin: 0;
+  color: #6e655e;
+  line-height: 1.5;
+}
+
+.confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.danger-confirm {
+  border-color: #c43f32 !important;
+  background: #c43f32 !important;
+}
+
+.action-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: action-spin 0.7s linear infinite;
+}
+
+.is-processing,
+.is-confirmed {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.is-confirmed {
+  border-color: #2f765a !important;
+  background: #2f765a !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+.action-check {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+#modalSubmit:disabled:not(.danger-confirm)::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: action-spin 0.7s linear infinite;
+  vertical-align: -2px;
+  display: inline-block;
+}
+
+.inventory-main-row td,
+.inventory-action-row td {
+  border-bottom: 0 !important;
+}
+
+.inventory-action-row td {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 8px !important;
+}
+
+.inventory-main-row:not(:first-child) td {
+  padding-top: 8px !important;
+}
+
+.inventory-card-actions .inventory-actions {
+  margin-top: 8px !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+@keyframes action-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .confirm-card {
+    padding: 24px 20px;
+  }
+
+  .confirm-actions {
+    grid-template-columns: 1fr;
+  }
+}

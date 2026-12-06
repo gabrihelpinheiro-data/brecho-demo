@@ -1,0 +1,47 @@
+.inventory-toolbar .search-field,
+.inventory-toolbar .supplier-filter,
+.inventory-toolbar .price-filter,
+.inventory-toolbar > select,
+.inventory-toolbar .show-actions-toggle {
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  border-radius: 12px;
+}
+
+.inventory-toolbar .supplier-filter,
+.inventory-toolbar .price-filter {
+  display: block;
+  gap: 0;
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.inventory-toolbar .supplier-filter input,
+.inventory-toolbar .price-filter input {
+  width: 100%;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  outline: 0;
+}
+
+.inventory-toolbar .search-field input,
+.inventory-toolbar > select {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.inventory-toolbar > select {
+  padding: 0 18px;
+}

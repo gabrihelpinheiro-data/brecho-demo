@@ -1,0 +1,33 @@
+#logoutButton { width: auto; min-width: 58px; height: 38px; padding: 0 14px; border-radius: 11px; font-family: inherit; font-size: 14px; font-weight: 700; }
+.show-actions-toggle[hidden] { display: none !important; }
+.inventory-action-toggle-button { min-height: 40px; }
+.attention-row[data-attention-status] { cursor: pointer; border-radius: 9px; padding-left: 6px; padding-right: 6px; }
+.attention-row[data-attention-status]:hover { background: #f8f2eb; }
+.attention-row[data-attention-status]:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.workflow-supplier-line { display: flex; gap: 10px; align-items: end; }
+.workflow-supplier-line .field { flex: 1; min-width: 0; }
+.workflow-supplier-line .small-button { flex: none; min-height: 43px; }
+.workflow-supplier-field input, #unifiedRows input { font-size: 16px; }
+#addUnifiedRow { min-height: 42px; }
+.workflow-groups { display: grid; gap: 14px; min-width: 0; }
+.workflow-subheading { font: 700 17px Georgia,serif; margin: 0 0 9px; }
+.workflow-choices { display: grid; gap: 7px; max-height: 280px; overflow: auto; }
+.workflow-choice { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; cursor: pointer; font-size: 14px; }
+.workflow-choice > input[type=checkbox] { flex: none; width: 18px; height: 18px; accent-color: var(--coral); }
+.workflow-choice-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.workflow-choice-name small, .workflow-sale small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.workflow-choice strong { white-space: nowrap; font-size: 13px; }
+.workflow-sale { flex: 0 0 95px; }
+.workflow-sale input { width: 100%; padding: 7px; border: 1px solid var(--line); border-radius: 8px; }
+.workflow-help { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 0; }
+.workflow-extra { display: grid; gap: 10px; }
+.workflow-extra[hidden] { display: none; }
+.workflow-choice-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.workflow-choice-actions button { min-height: 54px; font-size: 14px; }
+#modalSubmit[hidden] { display: none; }
+@media (max-width: 600px) {
+  .workflow-supplier-line { flex-direction: column; align-items: stretch; }
+  .workflow-choice-actions { grid-template-columns: 1fr; }
+  .workflow-choice { flex-wrap: wrap; }
+  .workflow-sale { flex-basis: 100%; margin-left: 28px; }
+}

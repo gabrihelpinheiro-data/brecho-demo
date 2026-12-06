@@ -1,0 +1,49 @@
+.show-actions-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d9d1c7;
+  border-radius: 10px;
+  background: #fff;
+  color: #514942;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.show-actions-toggle input {
+  width: 17px;
+  height: 17px;
+  accent-color: #386b57;
+}
+
+.inventory-main-row td {
+  border-bottom: 0;
+  padding-bottom: 8px;
+}
+
+.inventory-action-row td {
+  padding-top: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e8e1d9;
+}
+
+.inventory-actions-below {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.inventory-action:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .show-actions-toggle {
+    width: 100%;
+  }
+}

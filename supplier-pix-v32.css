@@ -1,0 +1,5 @@
+.supplier-copy-pix:disabled { opacity: .48; cursor: not-allowed; }
+.supplier-list-row .supplier-actions { flex-wrap: wrap; align-items: center; }
+@media (max-width: 820px) {
+  .supplier-list-row .supplier-actions { gap: 8px; }
+}
